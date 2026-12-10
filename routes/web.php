@@ -42,7 +42,5 @@ Route::middleware(['auth', 'role:teacher'])->prefix('teacher')->name('teacher.')
 
 // Parent Routes
 Route::middleware(['auth', 'role:parent'])->prefix('portal')->name('portal.')->group(function () {
-    Route::get('/', function () { 
-        return "Parent Portal (Coming Soon)"; 
-    })->name('dashboard');
+    Route::get('/', [App\Http\Controllers\ParentPortalController::class, 'index'])->name('dashboard');
 });
