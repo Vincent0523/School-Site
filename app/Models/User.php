@@ -25,9 +25,10 @@ class User extends Authenticatable
         ];
     }
 
-    public function children()
+    public function student()
     {
-        return $this->hasMany(Student::class, 'parent_id');
+        // A parent account is linked to exactly one student
+        return $this->hasOne(Student::class, 'parent_id');
     }
 
     public function classes()
