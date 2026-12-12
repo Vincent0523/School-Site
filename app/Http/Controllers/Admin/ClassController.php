@@ -32,4 +32,11 @@ class ClassController extends Controller
         ClassRoom::create($request->all());
         return redirect()->route('admin.classes.index')->with('success', 'Class created successfully.');
     }
+
+    // ADD THIS NEW METHOD
+    public function destroy(ClassRoom $class)
+    {
+        $class->delete();
+        return redirect()->route('admin.classes.index')->with('success', 'Class deleted successfully.');
+    }
 }

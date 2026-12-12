@@ -39,4 +39,11 @@ class TeacherController extends Controller
 
         return redirect()->route('admin.teachers.index')->with('success', 'Teacher added successfully.');
     }
+
+    // ADD THIS NEW METHOD
+    public function destroy(User $teacher)
+    {
+        $teacher->delete();
+        return redirect()->route('admin.teachers.index')->with('success', 'Teacher deleted successfully.');
+    }
 }

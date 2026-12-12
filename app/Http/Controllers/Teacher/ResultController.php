@@ -78,4 +78,30 @@ class ResultController extends Controller
 
         return back()->with('success', 'Results saved successfully as draft.');
     }
+
+
+        public function settings()
+    {
+        return view('teacher.settings');
+    }
+
+    public function updatePassword(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'current_password' => 'required',
+            'password' => 'required|min:6|confirmed',
+        ]);
+
+        $user = auth()->user();
+
+        if (!\Illuminate\Support\Facades\Hash::check($request->current_password, $user->password)) {
+            return back()->withErrors(['current_password' => 'The provided password does not match your current password.']);
+        }
+
+        $user->update([
+            'password' => \Illuminate\Support\Facades\Hash::make($request->password)
+        ]);
+
+        return back()->with('success', 'Password updated successfully!');
+    }
 }

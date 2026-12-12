@@ -1,7 +1,8 @@
 @extends('layouts.portal')
 
-@section('content')
+@section('page_title', $student->first_name . "'s dashboard")
 
+@section('content')
     <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 flex justify-between items-center mb-8">
         <div class="flex items-center space-x-3">
             <span class="text-2xl">🎓</span>
@@ -46,8 +47,7 @@
                         <div class="w-40 text-gray-600 font-medium">{{ $result->subject->name }}</div>
                         <div class="flex-1 mx-4">
                             <div class="w-full bg-gray-100 rounded-full h-3">
-                                <div class="h-3 rounded-full {{ $result->total_score >= 75 ? 'bg-green-500' : ($result->total_score >= 65 ? 'bg-yellow-400' : 'bg-red-500') }}" 
-                                     style="width: {{ $result->total_score }}%"></div>
+                                <div class="h-3 rounded-full {{ $result->total_score >= 75 ? 'bg-green-500' : ($result->total_score >= 65 ? 'bg-yellow-400' : 'bg-red-500') }}" style="width: {{ $result->total_score }}%"></div>
                             </div>
                         </div>
                         <div class="w-10 text-right font-bold text-gray-800">{{ $result->total_score }}</div>
@@ -80,5 +80,4 @@
             </div>
         </div>
     </div>
-
 @endsection

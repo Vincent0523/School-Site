@@ -15,6 +15,7 @@
         <nav class="flex-1 px-4 py-6 space-y-2">
             <a href="<?php echo e(route('teacher.dashboard')); ?>" class="block px-4 py-2 hover:bg-gray-800 rounded">My Classes</a>
             <a href="<?php echo e(route('teacher.attendance.index')); ?>" class="block px-4 py-2 hover:bg-gray-800 rounded">Attendance</a>
+            <a href="<?php echo e(route('teacher.settings')); ?>" class="block px-4 py-2 hover:bg-gray-800 rounded">Settings</a>
         </nav>
     </aside>
 

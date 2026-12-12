@@ -1,10 +1,8 @@
 
-<?php $__env->startSection('content'); ?>
-    <div class="mb-8">
-        <h1 class="text-3xl font-extrabold text-gray-900">Full Academic Results</h1>
-        <p class="text-gray-500 mt-1">All published results for <?php echo e($student->full_name); ?>.</p>
-    </div>
 
+<?php $__env->startSection('page_title', 'Full Academic Results'); ?>
+
+<?php $__env->startSection('content'); ?>
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <table class="w-full text-left border-collapse">
             <thead>

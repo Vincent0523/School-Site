@@ -13,35 +13,33 @@
         <div class="h-16 flex items-center justify-center text-2xl font-bold border-b border-green-700">
             JHS Admin
         </div>
-        <nav class="flex-1 px-4 py-6 space-y-2">
-            <!-- Dashboard Link -->
+                <nav class="flex-1 px-4 py-6 space-y-2">
             <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.dashboard') ? 'bg-green-900' : 'hover:bg-green-700' }}">
                 Dashboard
             </a>
-            
-            <!-- Students Link -->
             <a href="{{ route('admin.students.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.students.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
                 Students
             </a>
+            
+            <!-- ADD THIS ADMISSIONS LINK -->
+            <a href="{{ route('admin.admissions.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.admissions.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
+                Admissions
+            </a>
 
-            <!-- Teachers Link -->
             <a href="{{ route('admin.teachers.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.teachers.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
                 Teachers
             </a>
-
-            <!-- Classes Link -->
             <a href="{{ route('admin.classes.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.classes.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
                 Classes
             </a>
-
-            <!-- Subjects Link -->
             <a href="{{ route('admin.subjects.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.subjects.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
                 Subjects
             </a>
-
-            <!-- Announcements Link -->
             <a href="{{ route('admin.announcements.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.announcements.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
                 Announcements
+            </a>
+                <a href="{{ route('admin.settings') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.settings') ? 'bg-green-900' : 'hover:bg-green-700' }}">
+                Settings
             </a>
         </nav>
     </aside>

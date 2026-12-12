@@ -20,7 +20,8 @@
                     <th class="py-3 px-6 font-semibold">Admission No</th>
                     <th class="py-3 px-6 font-semibold">Name</th>
                     <th class="py-3 px-6 font-semibold">Class</th>
-                    <th class="py-3 px-6 font-semibold">Parent Account</th>
+                    <th class="py-3 px-6 font-semibold">Login Email</th>
+                    <th class="py-3 px-6 font-semibold text-right">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,12 +30,17 @@
                         <td class="py-3 px-6 text-gray-600">{{ $student->admission_no }}</td>
                         <td class="py-3 px-6 font-semibold text-gray-800">{{ $student->full_name }}</td>
                         <td class="py-3 px-6 text-gray-600">{{ $student->classRoom->name }}</td>
-                        <td class="py-3 px-6 text-gray-600">
-                            {{ $student->parent->name ?? 'No Parent Linked' }}
+                        <td class="py-3 px-6 text-gray-600">{{ $student->parent->email ?? 'No Account' }}</td>
+                        <td class="py-3 px-6 text-right">
+                            <form action="{{ route('admin.students.destroy', $student->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to delete this student? This will also delete their login account.');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-500 hover:text-red-700 font-semibold transition">Delete</button>
+                            </form>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="py-8 text-center text-gray-500">No students found.</td></tr>
+                    <tr><td colspan="5" class="py-8 text-center text-gray-500">No students found.</td></tr>
                 @endforelse
             </tbody>
         </table>

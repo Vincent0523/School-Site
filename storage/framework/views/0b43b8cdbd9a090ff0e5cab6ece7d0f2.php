@@ -1,10 +1,8 @@
 
-<?php $__env->startSection('content'); ?>
-    <div class="mb-8">
-        <h1 class="text-3xl font-extrabold text-gray-900">School Announcements</h1>
-        <p class="text-gray-500 mt-1">Stay updated with the latest news.</p>
-    </div>
 
+<?php $__env->startSection('page_title', 'School Announcements'); ?>
+
+<?php $__env->startSection('content'); ?>
     <div class="space-y-4">
         <?php $__empty_1 = true; $__currentLoopData = $announcements; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $announcement): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 border-l-4 border-brand">

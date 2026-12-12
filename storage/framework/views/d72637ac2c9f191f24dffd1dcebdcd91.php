@@ -1,10 +1,8 @@
 
-<?php $__env->startSection('content'); ?>
-    <div class="mb-8">
-        <h1 class="text-3xl font-extrabold text-gray-900">Attendance Record</h1>
-        <p class="text-gray-500 mt-1">Daily attendance for <?php echo e($student->full_name); ?>.</p>
-    </div>
 
+<?php $__env->startSection('page_title', $student->first_name . "'s Attendance Record"); ?>
+
+<?php $__env->startSection('content'); ?>
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <table class="w-full text-left border-collapse">
             <thead>

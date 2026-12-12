@@ -1,10 +1,8 @@
 @extends('layouts.portal')
-@section('content')
-    <div class="mb-8">
-        <h1 class="text-3xl font-extrabold text-gray-900">School Announcements</h1>
-        <p class="text-gray-500 mt-1">Stay updated with the latest news.</p>
-    </div>
 
+@section('page_title', 'School Announcements')
+
+@section('content')
     <div class="space-y-4">
         @forelse ($announcements as $announcement)
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 border-l-4 border-brand">

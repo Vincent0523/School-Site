@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request; // <--- This was missing!
 use App\Models\Announcement;
 use App\Models\Student;
 use App\Models\Result;
+use Illuminate\Support\Facades\Hash;
 
 class ParentPortalController extends Controller
 {
@@ -90,8 +92,6 @@ class ParentPortalController extends Controller
     public function fees()
     {
         $student = $this->getStudent();
-        
-        // We will mock the fee data for now so the UI works perfectly
         $fees = [
             'tuition' => 450,
             'pta' => 50,
@@ -101,7 +101,32 @@ class ParentPortalController extends Controller
             'balance' => 150,
             'due_date' => 'January 20, 2027'
         ];
-        
         return view('portal.fees', compact('student', 'fees'));
+    }
+
+    public function settings()
+    {
+        $student = $this->getStudent();
+        return view('portal.settings', compact('student'));
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => 'required',
+            'password' => 'required|min:6|confirmed',
+        ]);
+
+        $user = auth()->user();
+
+        if (!Hash::check($request->current_password, $user->password)) {
+            return back()->withErrors(['current_password' => 'The provided password does not match your current password.']);
+        }
+
+        $user->update([
+            'password' => Hash::make($request->password)
+        ]);
+
+        return back()->with('success', 'Password updated successfully!');
     }
 }

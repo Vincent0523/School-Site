@@ -7,20 +7,20 @@ use App\Models\Student;
 use App\Models\ClassRoom;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::with(['classRoom', 'parent'])->latest()->get();
+        $students = Student::with('classRoom')->latest()->get();
         return view('admin.students.index', compact('students'));
     }
 
     public function create()
     {
         $classes = ClassRoom::all();
-        $parents = User::where('role', 'parent')->get(); 
-        return view('admin.students.create', compact('classes', 'parents'));
+        return view('admin.students.create', compact('classes'));
     }
 
     public function store(Request $request)
@@ -31,7 +31,15 @@ class StudentController extends Controller
             'last_name' => 'required|string',
             'gender' => 'required|in:male,female',
             'class_id' => 'required|exists:classes,id',
-            'parent_id' => 'required|exists:users,id',
+            'password' => 'required|min:6',
+        ]);
+
+        $fullName = $request->first_name . ' ' . $request->last_name;
+        $user = User::create([
+            'name' => $fullName,
+            'email' => $request->admission_no . '@student.unityjhs.edu.gh',
+            'password' => Hash::make($request->password),
+            'role' => 'parent',
         ]);
 
         Student::create([
@@ -41,9 +49,22 @@ class StudentController extends Controller
             'gender' => $request->gender,
             'date_of_birth' => $request->date_of_birth,
             'class_id' => $request->class_id,
-            'parent_id' => $request->parent_id,
+            'parent_id' => $user->id,
         ]);
 
-        return redirect()->route('admin.students.index')->with('success', 'Student added successfully.');
+        return redirect()->route('admin.students.index')->with('success', 'Student and Login Account created successfully.');
+    }
+
+    // ADD THIS NEW METHOD
+    public function destroy(Student $student)
+    {
+        // Delete the linked User account first
+        if ($student->parent) {
+            $student->parent->delete();
+        }
+        // Then delete the student profile
+        $student->delete();
+
+        return redirect()->route('admin.students.index')->with('success', 'Student deleted successfully.');
     }
 }

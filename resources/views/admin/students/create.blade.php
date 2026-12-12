@@ -8,13 +8,14 @@
         <h2 class="text-2xl font-bold text-gray-800 mt-2">Add New Student</h2>
     </div>
 
-    <div class="bg-white rounded-lg shadow-md p-6 max-w-2xl">
+    <div class="bg-white rounded-lg shadow-md p-6 max-w-3xl">
         <form method="POST" action="{{ route('admin.students.store') }}">
             @csrf
             
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">Personal Details</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
-                    <label class="block text-gray-700 text-sm font-bold mb-2">Admission No</label>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Admission No (This is the Student's Login ID)</label>
                     <input type="text" name="admission_no" class="w-full border rounded px-3 py-2" required>
                 </div>
                 <div>
@@ -34,7 +35,8 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">Academic & Login Details</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                 <div>
                     <label class="block text-gray-700 text-sm font-bold mb-2">Class</label>
                     <select name="class_id" class="w-full border rounded px-3 py-2" required>
@@ -45,18 +47,13 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-gray-700 text-sm font-bold mb-2">Link to Parent Account</label>
-                    <select name="parent_id" class="w-full border rounded px-3 py-2" required>
-                        <option value="">-- Select Parent --</option>
-                        @foreach($parents as $parent)
-                            <option value="{{ $parent->id }}">{{ $parent->name }} ({{ $parent->email }})</option>
-                        @endforeach
-                    </select>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Login Password</label>
+                    <input type="text" name="password" class="w-full border rounded px-3 py-2" placeholder="Create a password for the student" required>
                 </div>
             </div>
 
             <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded font-semibold transition">
-                Save Student
+                Save Student & Create Login
             </button>
         </form>
     </div>

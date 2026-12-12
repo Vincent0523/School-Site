@@ -22,10 +22,12 @@ Route::post('/logout', [App\Http\Controllers\Auth\AuthenticatedSessionController
 Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::get('/about', [PublicController::class, 'about'])->name('about');
 Route::get('/admissions', [PublicController::class, 'admissions'])->name('admissions');
+Route::post('/admissions', [PublicController::class, 'storeAdmission'])->name('admissions.store'); // Make sure this line exists
 Route::get('/academics', [PublicController::class, 'academics'])->name('academics');
 Route::get('/staff', [PublicController::class, 'staff'])->name('staff');
-Route::get('/news', [PublicController::class, 'news'])->name('news'); // Add this line
+Route::get('/news', [PublicController::class, 'news'])->name('news');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
+
 // Auth Redirect
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -35,24 +37,27 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
     Route::post('/publish-results', [App\Http\Controllers\Admin\DashboardController::class, 'publishResults'])->name('publish.results');
-    
     Route::resource('students', App\Http\Controllers\Admin\StudentController::class);
     Route::resource('classes', App\Http\Controllers\Admin\ClassController::class);
     Route::resource('teachers', App\Http\Controllers\Admin\TeacherController::class);
     Route::resource('subjects', App\Http\Controllers\Admin\SubjectController::class);
     Route::resource('announcements', App\Http\Controllers\Admin\AnnouncementController::class);
+    Route::get('/settings', [App\Http\Controllers\Admin\DashboardController::class, 'settings'])->name('settings');
+    Route::post('/settings/password', [App\Http\Controllers\Admin\DashboardController::class, 'updatePassword'])->name('settings.password');
+    
+    // ADD THIS LINE:
+    Route::resource('admissions', App\Http\Controllers\Admin\AdmissionController::class)->only(['index', 'destroy']);
 });
-
 // Teacher Routes
 Route::middleware(['auth', 'role:teacher'])->prefix('teacher')->name('teacher.')->group(function () {
     Route::get('/', [ResultController::class, 'index'])->name('dashboard');
-    
     Route::get('/results/{class}', [ResultController::class, 'entry'])->name('results.entry');
     Route::post('/results/{class}', [ResultController::class, 'store'])->name('results.save');
-    
     Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/attendance/{class}', [AttendanceController::class, 'mark'])->name('attendance.mark');
     Route::post('/attendance/{class}', [AttendanceController::class, 'store'])->name('attendance.save');
+    Route::get('/settings', [App\Http\Controllers\Teacher\ResultController::class, 'settings'])->name('settings');
+    Route::post('/settings/password', [App\Http\Controllers\Teacher\ResultController::class, 'updatePassword'])->name('settings.password');
 });
 
 // Child/Student Portal Routes
@@ -61,5 +66,7 @@ Route::middleware(['auth', 'role:parent'])->prefix('portal')->name('portal.')->g
     Route::get('/results', [App\Http\Controllers\ParentPortalController::class, 'results'])->name('results');
     Route::get('/attendance', [App\Http\Controllers\ParentPortalController::class, 'attendance'])->name('attendance');
     Route::get('/announcements', [App\Http\Controllers\ParentPortalController::class, 'announcements'])->name('announcements');
+    Route::get('/settings', [App\Http\Controllers\ParentPortalController::class, 'settings'])->name('settings');
+    Route::post('/settings/password', [App\Http\Controllers\ParentPortalController::class, 'updatePassword'])->name('settings.password');
     Route::get('/fees', [App\Http\Controllers\ParentPortalController::class, 'fees'])->name('fees'); // Add this line
 });
