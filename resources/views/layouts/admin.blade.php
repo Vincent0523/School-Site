@@ -35,6 +35,9 @@
             <a href="{{ route('admin.subjects.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.subjects.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
                 Subjects
             </a>
+            <a href="{{ route('admin.gallery.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.gallery.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
+                Gallery
+            </a>
             <a href="{{ route('admin.announcements.index') }}" class="block px-4 py-2 rounded font-semibold transition {{ request()->routeIs('admin.announcements.*') ? 'bg-green-900' : 'hover:bg-green-700' }}">
                 Announcements
             </a>

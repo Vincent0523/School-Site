@@ -27,6 +27,8 @@ Route::get('/academics', [PublicController::class, 'academics'])->name('academic
 Route::get('/staff', [PublicController::class, 'staff'])->name('staff');
 Route::get('/news', [PublicController::class, 'news'])->name('news');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
+Route::get('/gallery', [App\Http\Controllers\PublicController::class, 'gallery'])->name('gallery');
+
 
 // Auth Redirect
 Route::middleware(['auth'])->group(function () {
@@ -44,9 +46,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('announcements', App\Http\Controllers\Admin\AnnouncementController::class);
     Route::get('/settings', [App\Http\Controllers\Admin\DashboardController::class, 'settings'])->name('settings');
     Route::post('/settings/password', [App\Http\Controllers\Admin\DashboardController::class, 'updatePassword'])->name('settings.password');
-    
-    // ADD THIS LINE:
     Route::resource('admissions', App\Http\Controllers\Admin\AdmissionController::class)->only(['index', 'destroy']);
+    Route::resource('gallery', App\Http\Controllers\Admin\GalleryController::class)->only(['index', 'store', 'destroy']);
+
 });
 // Teacher Routes
 Route::middleware(['auth', 'role:teacher'])->prefix('teacher')->name('teacher.')->group(function () {

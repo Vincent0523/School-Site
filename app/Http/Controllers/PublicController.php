@@ -63,4 +63,10 @@ class PublicController extends Controller
     }
 
     public function contact() { return view('public.contact'); }
+
+        public function gallery()
+    {
+        $images = \App\Models\Gallery::latest()->get();
+        return view('public.gallery', compact('images'));
+    }
 }

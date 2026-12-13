@@ -41,7 +41,7 @@
                 <a href="<?php echo e(url('/admissions')); ?>" class="hover:text-brand">Admissions</a>
                 <a href="<?php echo e(url('/academics')); ?>" class="hover:text-brand">Academics</a>
                 <a href="<?php echo e(url('/staff')); ?>" class="hover:text-brand">Staff</a>
-                <a href="#" class="hover:text-brand">Gallery</a>
+                <a href="<?php echo e(url('/gallery')); ?>" class="hover:text-brand">Gallery</a>
                 <a href="<?php echo e(url('/news')); ?>" class="hover:text-brand">News</a>
                 <a href="<?php echo e(url('/contact')); ?>" class="hover:text-brand">Contact</a>
             </div>

@@ -41,7 +41,7 @@
                 <a href="{{ url('/admissions') }}" class="hover:text-brand">Admissions</a>
                 <a href="{{ url('/academics') }}" class="hover:text-brand">Academics</a>
                 <a href="{{ url('/staff') }}" class="hover:text-brand">Staff</a>
-                <a href="#" class="hover:text-brand">Gallery</a>
+                <a href="{{ url('/gallery') }}" class="hover:text-brand">Gallery</a>
                 <a href="{{ url('/news') }}" class="hover:text-brand">News</a>
                 <a href="{{ url('/contact') }}" class="hover:text-brand">Contact</a>
             </div>

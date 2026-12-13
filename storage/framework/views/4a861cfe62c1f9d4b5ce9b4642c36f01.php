@@ -35,8 +35,14 @@
             <a href="<?php echo e(route('admin.subjects.index')); ?>" class="block px-4 py-2 rounded font-semibold transition <?php echo e(request()->routeIs('admin.subjects.*') ? 'bg-green-900' : 'hover:bg-green-700'); ?>">
                 Subjects
             </a>
+            <a href="<?php echo e(route('admin.gallery.index')); ?>" class="block px-4 py-2 rounded font-semibold transition <?php echo e(request()->routeIs('admin.gallery.*') ? 'bg-green-900' : 'hover:bg-green-700'); ?>">
+                Gallery
+            </a>
             <a href="<?php echo e(route('admin.announcements.index')); ?>" class="block px-4 py-2 rounded font-semibold transition <?php echo e(request()->routeIs('admin.announcements.*') ? 'bg-green-900' : 'hover:bg-green-700'); ?>">
                 Announcements
+            </a>
+                <a href="<?php echo e(route('admin.settings')); ?>" class="block px-4 py-2 rounded font-semibold transition <?php echo e(request()->routeIs('admin.settings') ? 'bg-green-900' : 'hover:bg-green-700'); ?>">
+                Settings
             </a>
         </nav>
     </aside>
