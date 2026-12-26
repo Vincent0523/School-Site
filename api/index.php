@@ -12,6 +12,10 @@ putenv('APP_EVENTS_CACHE=/tmp/events.php');
 putenv('APP_SERVICES_CACHE=/tmp/services.php');
 putenv('APP_PACKAGES_CACHE=/tmp/packages.php');
 
+// Force locale settings
+putenv('APP_LOCALE=en');
+putenv('APP_FALLBACK_LOCALE=en');
+
 // Fix SCRIPT_NAME so Laravel routes work under Vercel
 $_SERVER['SCRIPT_NAME'] = '/index.php';
 $_SERVER['PHP_SELF'] = '/index.php';
