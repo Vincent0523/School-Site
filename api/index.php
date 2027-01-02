@@ -1,6 +1,9 @@
 <?php
 
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+
 use Illuminate\Http\Request;
+// ... rest unchanged
 
 define('LARAVEL_START', microtime(true));
 
