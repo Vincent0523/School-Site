@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Portal - Unity JHS</title>
+    <title>Student Portal - <?php echo e(config('app.school.short_name')); ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,9 +11,9 @@
                 extend: {
                     colors: {
                         brand: {
-                            DEFAULT: '#0E5931',
-                            light: '#EAF6EE',
-                            dark: '#0A4526',
+                            DEFAULT: '#1E40AF',
+                            light: '#EFF6FF',
+                            dark: '#1E3A8A',
                             yellow: '#FACC15',
                         }
                     }
@@ -24,13 +24,10 @@
 </head>
 <body class="bg-gray-50 flex h-screen overflow-hidden font-sans">
 
-    <!-- Sidebar -->
     <aside class="w-64 bg-brand text-white flex flex-col">
-        <div class="h-24 flex items-center px-8 space-x-3">
-            <div class="w-10 h-10 bg-brand-yellow rounded-full flex items-center justify-center text-brand-dark">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/></svg>
-            </div>
-            <span class="text-xl font-bold tracking-wide">Unity JHS</span>
+        <div class="h-24 flex items-center px-6 space-x-3">
+            <img src="<?php echo e(asset(config('app.school.logo'))); ?>" alt="Logo" class="w-10 h-10 rounded-full object-cover">
+            <span class="text-lg font-bold tracking-wide"><?php echo e(config('app.school.short_name')); ?></span>
         </div>
 
         <nav class="flex-1 px-4 py-6 space-y-2">
@@ -38,7 +35,7 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                 <span>Dashboard</span>
             </a>
-            
+
             <a href="<?php echo e(route('portal.results')); ?>" class="flex items-center space-x-4 px-4 py-3 rounded-xl font-medium <?php echo e(request()->routeIs('portal.results') ? 'bg-brand-dark text-white' : 'text-gray-300 hover:bg-brand-dark hover:text-white transition'); ?>">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                 <span>Results</span>
@@ -66,10 +63,8 @@
         </nav>
     </aside>
 
-    <!-- Main Content -->
     <div class="flex-1 flex flex-col h-screen overflow-y-auto">
-        <!-- Dynamic Header -->
-        <header class="h-24 px-10 flex items-center justify-between bg-gray-50">
+        <header class="h-24 px-8 flex items-center justify-between bg-gray-50">
             <div>
                 <h1 class="text-3xl font-extrabold text-gray-900"><?php echo $__env->yieldContent('page_title'); ?></h1>
                 <p class="text-gray-500 mt-1">Student Portal · Term 2</p>
@@ -86,8 +81,7 @@
             </div>
         </header>
 
-        <!-- Page Content -->
-        <main class="px-10 pb-12">
+        <main class="px-8 pb-12">
             <?php echo $__env->yieldContent('content'); ?>
         </main>
     </div>

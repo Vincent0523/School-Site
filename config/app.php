@@ -2,98 +2,21 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Application Name
-    |--------------------------------------------------------------------------
-    |
-    | This value is the name of your application, which will be used when the
-    | framework needs to place the application's name in a notification or
-    | other UI elements where an application name needs to be displayed.
-    |
-    */
-
-    'name' => env('APP_NAME', 'Laravel'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Application Environment
-    |--------------------------------------------------------------------------
-    |
-    | This value determines the "environment" your application is currently
-    | running in. This may determine how you prefer to configure various
-    | services the application utilizes. Set this in your ".env" file.
-    |
-    */
+    'name' => env('APP_NAME', 'Drobo SHS'),
 
     'env' => env('APP_ENV', 'production'),
 
-    /*
-    |--------------------------------------------------------------------------
-    | Application Debug Mode
-    |--------------------------------------------------------------------------
-    |
-    | When your application is in debug mode, detailed error messages with
-    | stack traces will be shown on every error that occurs within your
-    | application. If disabled, a simple generic error page is shown.
-    |
-    */
-
     'debug' => (bool) env('APP_DEBUG', false),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Application URL
-    |--------------------------------------------------------------------------
-    |
-    | This URL is used by the console to properly generate URLs when using
-    | the Artisan command line tool. You should set this to the root of
-    | the application so that it's available within Artisan commands.
-    |
-    */
 
     'url' => env('APP_URL', 'http://localhost'),
 
-    /*
-    |--------------------------------------------------------------------------
-    | Application Timezone
-    |--------------------------------------------------------------------------
-    |
-    | Here you may specify the default timezone for your application, which
-    | will be used by the PHP date and date-time functions. The timezone
-    | is set to "UTC" by default as it is suitable for most use cases.
-    |
-    */
-
-    'timezone' => 'UTC',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Application Locale Configuration
-    |--------------------------------------------------------------------------
-    |
-    | The application locale determines the default locale that will be used
-    | by Laravel's translation / localization methods. This option can be
-    | set to any locale for which you plan to have translation strings.
-    |
-    */
+    'timezone' => 'Africa/Accra',
 
     'locale' => env('APP_LOCALE', 'en'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Encryption Key
-    |--------------------------------------------------------------------------
-    |
-    | This key is utilized by Laravel's encryption services and should be set
-    | to a random, 32 character string to ensure that all encrypted values
-    | are secure. You should do this prior to deploying the application.
-    |
-    */
 
     'cipher' => 'AES-256-CBC',
 
@@ -105,22 +28,63 @@ return [
         ),
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Maintenance Mode Driver
-    |--------------------------------------------------------------------------
-    |
-    | These configuration options determine the driver used to determine and
-    | manage Laravel's "maintenance mode" status. The "cache" driver will
-    | allow maintenance mode to be controlled across multiple machines.
-    |
-    | Supported drivers: "file", "cache"
-    |
-    */
-
     'maintenance' => [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | School Details — Drobo Senior High School
+    |--------------------------------------------------------------------------
+    */
+
+        'school' => [
+        'name' => 'Drobo Senior High School',
+        'short_name' => 'Drobo SHS',
+        'motto' => 'Discendo et Laborando Vivimus',
+        'motto_en' => 'Learning and Working',
+        'founded' => 'January 21, 1966',
+        'type' => 'Mixed (Boys and Girls)',
+        'address' => 'P.O. Box 31, Drobo, Bono Region',
+        'district' => 'Jaman South District',
+        'region' => 'Bono Region',
+        'phone' => '0531222845',
+        'email' => 'droboshs@ges.gov.gh',
+        'headmaster' => 'Mr. Asiedu Boakui',
+        'asst_academics' => 'Mr. Arthur',
+        'asst_admin' => 'Mr. Alhasan',
+        'hours' => '7:30 AM – 2:30 PM',
+        'logo' => 'images/logo.png',
+        'students_total' => 2400,
+        'students_male' => 1500,
+        'students_female' => 900,
+        'staff_teaching' => 150,
+        'staff_non_teaching' => 55,
+        'pioneer_students' => 70,   // placeholder — change if known
+        'pioneer_teachers' => 5,    // placeholder — change if known
+        'programmes' => [
+            'General Arts',
+            'General Science',
+            'Business',
+            'Visual Arts',
+            'Home Economics',
+            'Fashion',
+        ],
+        'history' => 'Drobo Senior High School was established on January 21, 1966, in Drobo, Jaman South District of the Bono Region. Since its founding, the school has grown into a mixed second-cycle institution committed to academic excellence, discipline and practical skills development under the motto "Discendo et Laborando Vivimus" (Learning and working).',
+        'vision' => 'To be the leading senior high school in the Bono Region, producing well-rounded graduates who excel academically and contribute meaningfully to society.',
+        'mission' => 'To deliver quality secondary education that builds knowledge, character and practical skills, preparing students for the WASSCE and life beyond.',
+        'achievements' => [
+            'NSMQ Regional Success: Won the National Science and Maths Quiz (NSMQ) Brong Ahafo regional competition in 2017.',
+            'National Stage Appearances: Competed in the NSMQ national preliminaries (including 2020 against Sunyani SHS and Sacred Heart SHS).',
+            'Bono Regional Contests: Recorded strong regional contest wins, including finishing ahead of regional peers in a Bono NSMQ contest (27 points).',
+            'University Placement: Around 58% university acceptance, with strong regional recognition.',
+        ],
+        'admission_requirements' => [
+    'BECE Result',
+    'Placement Form',
+    'Completed JHS education',
+],
     ],
 
 ];

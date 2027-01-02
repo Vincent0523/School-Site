@@ -20,15 +20,36 @@ Route::post('/logout', [App\Http\Controllers\Auth\AuthenticatedSessionController
 
 // Public Website Routes
 Route::get('/', [PublicController::class, 'home'])->name('home');
-Route::get('/about', [PublicController::class, 'about'])->name('about');
 Route::get('/admissions', [PublicController::class, 'admissions'])->name('admissions');
-Route::post('/admissions', [PublicController::class, 'storeAdmission'])->name('admissions.store'); // Make sure this line exists
-Route::get('/academics', [PublicController::class, 'academics'])->name('academics');
-Route::get('/staff', [PublicController::class, 'staff'])->name('staff');
-Route::get('/news', [PublicController::class, 'news'])->name('news');
+Route::post('/admissions', [PublicController::class, 'storeAdmission'])->name('admissions.store');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
-Route::get('/gallery', [App\Http\Controllers\PublicController::class, 'gallery'])->name('gallery');
 
+// About routes
+Route::get('/about', [PublicController::class, 'about'])->name('about');
+Route::get('/about/history', [PublicController::class, 'history'])->name('about.history');
+Route::get('/about/mission', [PublicController::class, 'mission'])->name('about.mission');
+Route::get('/about/leadership', [PublicController::class, 'leadership'])->name('about.leadership');
+Route::get('/about/governors', [PublicController::class, 'governors'])->name('about.governors');
+Route::get('/about/pta', [PublicController::class, 'pta'])->name('about.pta');
+
+// Academics routes
+Route::get('/academics', [PublicController::class, 'academics'])->name('academics');
+Route::get('/academics/{slug}', [PublicController::class, 'programme'])->name('academics.programme');
+
+// Campus Life routes
+Route::get('/campus', [PublicController::class, 'campus'])->name('campus');
+Route::get('/campus/boarding', [PublicController::class, 'boarding'])->name('campus.boarding');
+Route::get('/campus/clubs', [PublicController::class, 'clubs'])->name('campus.clubs');
+Route::get('/campus/gallery', [PublicController::class, 'gallery'])->name('campus.gallery');
+
+// News & Blog routes
+Route::get('/news', [PublicController::class, 'news'])->name('news');
+Route::get('/blog', [PublicController::class, 'blog'])->name('blog');
+Route::get('/pen-news', [PublicController::class, 'penNews'])->name('pen-news');
+
+// Standalone Staff and Gallery routes (backward compatibility)
+Route::get('/staff', [PublicController::class, 'staff'])->name('staff');
+Route::get('/gallery', [PublicController::class, 'gallery'])->name('gallery');
 
 // Auth Redirect
 Route::middleware(['auth'])->group(function () {
@@ -48,8 +69,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/settings/password', [App\Http\Controllers\Admin\DashboardController::class, 'updatePassword'])->name('settings.password');
     Route::resource('admissions', App\Http\Controllers\Admin\AdmissionController::class)->only(['index', 'destroy']);
     Route::resource('gallery', App\Http\Controllers\Admin\GalleryController::class)->only(['index', 'store', 'destroy']);
-
 });
+
 // Teacher Routes
 Route::middleware(['auth', 'role:teacher'])->prefix('teacher')->name('teacher.')->group(function () {
     Route::get('/', [ResultController::class, 'index'])->name('dashboard');
@@ -70,5 +91,9 @@ Route::middleware(['auth', 'role:parent'])->prefix('portal')->name('portal.')->g
     Route::get('/announcements', [App\Http\Controllers\ParentPortalController::class, 'announcements'])->name('announcements');
     Route::get('/settings', [App\Http\Controllers\ParentPortalController::class, 'settings'])->name('settings');
     Route::post('/settings/password', [App\Http\Controllers\ParentPortalController::class, 'updatePassword'])->name('settings.password');
-    Route::get('/fees', [App\Http\Controllers\ParentPortalController::class, 'fees'])->name('fees'); // Add this line
+    Route::get('/fees', [App\Http\Controllers\ParentPortalController::class, 'fees'])->name('fees');
 });
+
+//contact
+Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
+Route::post('/contact', [PublicController::class, 'contactStore'])->name('contact.store');

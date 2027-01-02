@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
+
 class StudentController extends Controller
 {
     public function index()
@@ -23,7 +24,7 @@ class StudentController extends Controller
         return view('admin.students.create', compact('classes'));
     }
 
-    public function store(Request $request)
+            public function store(Request $request)
     {
         $request->validate([
             'admission_no' => 'required|unique:students',
@@ -34,10 +35,26 @@ class StudentController extends Controller
             'password' => 'required|min:6',
         ]);
 
+        // Last name initials (lowercase) + full first name (lowercase) + admission no
+        // Example: Vincent Awuah Antepim + 0001 → aavincent0001@st.droboshs.edu.gh
+        $nameParts = explode(' ', trim($request->last_name));
+        $lastInitials = '';
+        foreach ($nameParts as $part) {
+            if ($part !== '') {
+                $lastInitials .= strtolower($part[0]);
+            }
+        }
+
+        $firstLower = strtolower($request->first_name);
+        $admissionNo = $request->admission_no;
+
+        $loginEmail = $lastInitials . $firstLower . $admissionNo . '@st.droboshs.edu.gh';
+
         $fullName = $request->first_name . ' ' . $request->last_name;
+
         $user = User::create([
             'name' => $fullName,
-            'email' => $request->admission_no . '@student.unityjhs.edu.gh',
+            'email' => $loginEmail,
             'password' => Hash::make($request->password),
             'role' => 'parent',
         ]);
@@ -52,9 +69,8 @@ class StudentController extends Controller
             'parent_id' => $user->id,
         ]);
 
-        return redirect()->route('admin.students.index')->with('success', 'Student and Login Account created successfully.');
+        return redirect()->route('admin.students.index')->with('success', 'Student created. Login email: ' . $loginEmail);
     }
-
     // ADD THIS NEW METHOD
     public function destroy(Student $student)
     {

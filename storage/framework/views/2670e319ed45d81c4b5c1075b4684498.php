@@ -3,100 +3,227 @@
 <?php $__env->startSection('title', 'Home'); ?>
 
 <?php $__env->startSection('content'); ?>
-    <!-- Hero Section -->
-    <div class="bg-green-50 overflow-hidden">
-        <div class="max-w-6xl mx-auto px-6 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            
-            <!-- Left Content -->
+    
+    <section class="relative w-full h-[600px] bg-navy overflow-hidden">
+        <img src="<?php echo e(asset('images/hero.jpg')); ?>" alt="<?php echo e(config('app.school.name')); ?>" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-navyDark/80"></div>
+
+        <div class="relative z-10 w-full h-full px-10 flex flex-col justify-center max-w-5xl">
+            <p class="text-green text-sm font-semibold tracking-[0.3em] mb-4">WELCOME TO</p>
+            <h1 class="font-serif text-white text-6xl md:text-7xl font-bold leading-tight mb-4"><?php echo e(config('app.school.name')); ?></h1>
+            <p class="text-green text-sm font-semibold tracking-[0.3em] uppercase mb-6"><?php echo e(config('app.school.motto_en')); ?></p>
+            <p class="text-white text-xl max-w-2xl mb-10 leading-relaxed">
+                A citadel of inclusive secondary education for all learners.<br>
+                <?php echo e(config('app.school.district')); ?>, <?php echo e(config('app.school.region')); ?> — Est. <?php echo e(config('app.school.founded')); ?>
+
+            </p>
+            <div class="flex space-x-4">
+                <a href="<?php echo e(url('/admissions')); ?>" class="bg-green hover:bg-greenDark text-white font-bold px-8 py-4 rounded shadow-lg text-lg">Apply for Admission</a>
+                <a href="<?php echo e(url('/about')); ?>" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-navyDark font-bold px-8 py-4 rounded text-lg transition">Discover <?php echo e(config('app.school.short_name')); ?></a>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="bg-navy py-12">
+        <div class="w-full px-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-                <span class="inline-block bg-white text-green-700 font-bold text-xs tracking-wider uppercase px-3 py-1 rounded-full mb-6 shadow-sm border border-green-100">
-                    Admissions open for 2027
-                </span>
-                <h1 class="text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
-                    Know how your child is doing — every term, every day.
-                </h1>
-                <p class="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
-                    Direct, secure access to results, attendance and school news. No more lost report sheets.
+                <p class="font-serif text-5xl font-bold text-green"><?php echo e(number_format(config('app.school.students_total'))); ?></p>
+                <p class="text-white tracking-widest text-sm uppercase mt-2">Students</p>
+            </div>
+            <div>
+                <p class="font-serif text-5xl font-bold text-green"><?php echo e(config('app.school.staff_teaching')); ?></p>
+                <p class="text-white tracking-widest text-sm uppercase mt-2">Teaching Staff</p>
+            </div>
+            <div>
+                <p class="font-serif text-5xl font-bold text-green"><?php echo e(count(config('app.school.programmes'))); ?></p>
+                <p class="text-white tracking-widest text-sm uppercase mt-2">Programmes</p>
+            </div>
+            <div>
+                <p class="font-serif text-5xl font-bold text-green">1966</p>
+                <p class="text-white tracking-widest text-sm uppercase mt-2">Established</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="w-full px-10 py-24 bg-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <img src="<?php echo e(asset('images/about.jpg')); ?>" alt="About <?php echo e(config('app.school.short_name')); ?>" class="w-full h-[500px] object-cover rounded-2xl shadow-lg">
+                <div class="absolute -bottom-6 right-6 bg-green text-white px-8 py-5 rounded-xl shadow-xl text-center">
+                    <p class="font-serif text-4xl font-bold leading-none">59+</p>
+                    <p class="text-xs font-bold tracking-widest uppercase mt-1">Years of Excellence</p>
+                </div>
+            </div>
+            <div>
+                <p class="text-green text-sm font-bold tracking-[0.3em] mb-3">ABOUT <?php echo e(strtoupper(config('app.school.short_name'))); ?></p>
+                <h2 class="font-serif text-5xl font-bold text-navy mb-6 leading-tight">A Legacy of Knowledge and Service</h2>
+                <div class="w-12 h-1 bg-green mb-8"></div>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                    <?php echo e(config('app.school.name')); ?> was established on <?php echo e(config('app.school.founded')); ?> as a co-educational second cycle institution. Today, we stand as one of the most respected schools in the <?php echo e(config('app.school.region')); ?>.
                 </p>
-                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-                    <a href="<?php echo e(url('/login')); ?>" class="bg-green-700 hover:bg-green-800 text-white px-8 py-3.5 rounded-lg font-bold transition text-center shadow-lg">
-                        Log in to Student Portal
-                    </a>
-                    <a href="<?php echo e(url('/admissions')); ?>" class="bg-white border-2 border-green-700 text-green-700 hover:bg-gray-50 px-8 py-3.5 rounded-lg font-bold transition text-center">
-                        Apply for admission
-                    </a>
+                <div class="flex flex-wrap gap-3 mb-8">
+                    <span class="bg-blue-50 text-brand px-4 py-1.5 rounded-full text-sm font-medium">🎯 Discipline</span>
+                    <span class="bg-blue-50 text-brand px-4 py-1.5 rounded-full text-sm font-medium">📚 Academic Excellence</span>
+                    <span class="bg-blue-50 text-brand px-4 py-1.5 rounded-full text-sm font-medium">💡 Critical Thinking</span>
+                    <span class="bg-blue-50 text-brand px-4 py-1.5 rounded-full text-sm font-medium">🤝 Integrity</span>
                 </div>
-            </div>
-            
-            <!-- Right Graphic -->
-            <div class="relative mt-10 lg:mt-0">
-                <div class="bg-white rounded-3xl shadow-xl w-full h-[400px] flex items-center justify-center border border-gray-200 relative overflow-hidden">
-                    <span class="text-gray-400 font-semibold text-lg flex flex-col items-center">
-                        <svg class="w-16 h-16 mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        Students in class photo
-                    </span>
-                </div>
-
-                <!-- Floating Notification Card -->
-                <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-2xl border border-gray-100 flex items-center space-x-4 w-72">
-                    <div class="w-10 h-10 bg-green-100 text-green-700 rounded-full flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Term 2 results</p>
-                        <p class="text-sm font-bold text-gray-900">Ama Mensah · JHS 2A</p>
-                        <p class="text-xs font-semibold text-green-600 mt-1">↗ Position 4th · Up 3 places</p>
-                    </div>
-                </div>
+                <a href="<?php echo e(url('/about')); ?>" class="inline-block bg-navy hover:bg-navyDark text-white font-bold px-8 py-4 rounded-lg">Learn Our Story</a>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Features Section -->
-    <div class="max-w-6xl mx-auto px-6 py-24">
+    
+    <section class="w-full px-10 py-24 bg-gray-50">
+        <div class="text-center mb-16">
+            <p class="text-gray-500 text-sm font-bold tracking-[0.3em] mb-2">ACADEMICS</p>
+            <h2 class="font-serif text-5xl font-bold text-navy mb-4">Our Programmes</h2>
+            <div class="w-12 h-1 bg-green mx-auto mb-6"></div>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                Choose from six comprehensive academic tracks designed to develop well-rounded, critical-thinking future leaders.
+            </p>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Feature 1 -->
-            <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100">
-                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">School Website</h3>
-                <p class="text-gray-600 leading-relaxed text-sm">Admissions, academics, staff, gallery and news — always up to date.</p>
-            </div>
+            <?php
+                $programmeDescriptions = [
+                    'General Science' => 'Biology, Chemistry, Physics, Geography, Computing and Additional Mathematics.',
+                    'General Arts' => 'History, Government, Literature, Languages, Economics and Social Sciences.',
+                    'Business' => 'Financial Accounting, Cost Accounting, Economics, ICT and Additional Maths.',
+                    'Visual Arts' => 'Ceramics, Art & Design Foundation, Art & Design Studio, Elective ICT.',
+                    'Home Economics' => 'Food & Nutrition, Clothing & Textiles, Management in Living, Economics.',
+                    'Fashion' => 'Fashion Design, Textiles, Clothing Construction and Creative Studies.',
+                ];
+            ?>
+            <?php $__currentLoopData = config('app.school.programmes'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $programme): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 border-l-4 border-green">
+                    <div class="w-12 h-12 bg-navy text-white rounded-xl flex items-center justify-center mb-6 text-xl font-bold">
+                        <?php echo e(substr($programme, 0, 1)); ?>
 
-            <!-- Feature 2 -->
-            <div class="bg-white p-8 rounded-3xl border-2 border-green-700 shadow-lg relative overflow-hidden">
-                <div class="w-12 h-12 bg-green-700 text-white rounded-2xl flex items-center justify-center mb-6 shadow-md">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">Student Portal</h3>
-                <p class="text-gray-600 leading-relaxed text-sm">Each student logs in to securely view their own results, attendance, and fees.</p>
-            </div>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy mb-3"><?php echo e($programme); ?></h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        <?php echo e($programmeDescriptions[$programme] ?? 'A comprehensive academic track under the Ghana Education Service syllabus.'); ?>
 
-            <!-- Feature 3 -->
-            <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100">
-                <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-2xl flex items-center justify-center mb-6">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    </p>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">Instant Updates</h3>
-                <p class="text-gray-600 leading-relaxed text-sm">Announcements, events and fee reminders sent directly to the portal.</p>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="<?php echo e(url('/academics')); ?>" class="inline-block bg-navy hover:bg-navyDark text-white font-bold px-8 py-4 rounded-lg">View All Programmes</a>
+        </div>
+    </section>
+
+    
+    <section class="w-full px-10 py-24 bg-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <img src="<?php echo e(asset('images/headmaster.jpg')); ?>" alt="Headmaster" class="w-full h-[500px] object-cover rounded-2xl shadow-lg">
+            </div>
+            <div>
+                <p class="text-green text-sm font-bold tracking-[0.3em] mb-3">FROM THE HEADMASTER'S DESK</p>
+                <h2 class="font-serif text-5xl font-bold text-navy mb-6 leading-tight">A Word from Our Leader</h2>
+                <div class="w-12 h-1 bg-green mb-8"></div>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                    Welcome to <?php echo e(config('app.school.name')); ?> — a school where we believe in developing the whole person: academically, morally, and socially.
+                </p>
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                    Our school is built on the values of discipline, hard work, integrity and academic excellence. Whether you are a prospective student, a parent, or a member of our alumni community, we are delighted to have you here.
+                </p>
+                <p class="text-gray-600 text-lg leading-relaxed italic mb-8">
+                    Together, we live our motto: <?php echo e(config('app.school.motto')); ?> (<?php echo e(config('app.school.motto_en')); ?>).
+                </p>
+                <p class="font-serif font-bold text-navy text-xl mb-1"><?php echo e(config('app.school.headmaster')); ?></p>
+                <p class="text-gray-500 mb-8">Headmaster, <?php echo e(config('app.school.name')); ?></p>
+                <a href="<?php echo e(url('/staff')); ?>" class="inline-block bg-green hover:bg-greenDark text-white font-bold px-8 py-4 rounded-lg">Meet Our Leadership</a>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Call to Action Banner (GREEN BACKGROUND) -->
-    <div class="bg-green-800 py-16">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
-            <div class="mb-8 md:mb-0 text-center md:text-left">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-3">Ready to see your results?</h2>
-                <p class="text-green-200 text-lg">Log in with the details the school gave you.</p>
+    
+    <section class="bg-navy py-24">
+        <div class="w-full px-10 text-center">
+            <h2 class="font-serif text-5xl font-bold text-white mb-6">Ready to Join <?php echo e(config('app.school.short_name')); ?>?</h2>
+            <p class="text-white text-xl max-w-2xl mx-auto mb-10">
+                Applications are now open. Complete your admission process online through our secure student portal — no need to visit the school physically.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="<?php echo e(url('/admissions')); ?>" class="bg-green hover:bg-greenDark text-white font-bold px-8 py-4 rounded-lg text-lg">Apply Online Now</a>
+                <a href="<?php echo e(url('/admissions')); ?>" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-navyDark font-bold px-8 py-4 rounded-lg text-lg transition">Admission Information</a>
             </div>
-            
-            <!-- HARDCODED BRIGHT YELLOW BUTTON -->
-            <a href="<?php echo e(url('/login')); ?>" class="bg-[#FACC15] hover:bg-yellow-400 text-black px-8 py-4 rounded-lg font-bold transition shadow-lg text-lg whitespace-nowrap">
-                Student Portal Login
-            </a>
         </div>
-    </div>
+    </section>
+
+    
+    <section class="w-full px-10 py-24 bg-gray-50">
+        <div class="text-center mb-16">
+            <p class="text-gray-500 text-sm font-bold tracking-[0.3em] mb-2">STAY INFORMED</p>
+            <h2 class="font-serif text-5xl font-bold text-navy mb-4">Latest News &amp; Events</h2>
+            <div class="w-12 h-1 bg-green mx-auto"></div>
+        </div>
+
+        <?php if(isset($news) && $news->count() > 0): ?>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <?php $__currentLoopData = $news; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="h-48 bg-navy flex items-center justify-center">
+                            <svg class="w-16 h-16 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-500 text-xs font-semibold tracking-widest uppercase mb-2">
+                                <?php echo e($item->published_at ? $item->published_at->format('d F Y') : 'Recent'); ?>
+
+                            </p>
+                            <h3 class="font-serif text-xl font-bold text-navy mb-3"><?php echo e($item->title); ?></h3>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-3"><?php echo e($item->body); ?></p>
+                            <a href="<?php echo e(url('/news')); ?>" class="text-brand font-semibold text-sm">Read More →</a>
+                        </div>
+                    </div>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            </div>
+        <?php else: ?>
+            <div class="text-center text-gray-500">No news yet.</div>
+        <?php endif; ?>
+
+        <div class="text-center mt-12">
+            <a href="<?php echo e(url('/news')); ?>" class="inline-block bg-navy hover:bg-navyDark text-white font-bold px-8 py-4 rounded-lg">View All News</a>
+        </div>
+    </section>
+
+    
+    <section class="w-full px-10 py-24 bg-white">
+        <div class="text-center mb-16">
+            <p class="text-gray-500 text-sm font-bold tracking-[0.3em] mb-2">CAMPUS LIFE</p>
+            <h2 class="font-serif text-5xl font-bold text-navy mb-4">Life at <?php echo e(config('app.school.name')); ?></h2>
+            <div class="w-12 h-1 bg-green mx-auto mb-6"></div>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                A vibrant boarding and day school community with modern facilities, dormitories, labs, and a rich student life.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden">
+                <img src="<?php echo e(asset('images/campus-1.jpg')); ?>" alt="Campus" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+                <img src="<?php echo e(asset('images/campus-2.jpg')); ?>" alt="ICT Laboratory" class="w-full h-48 object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+                <img src="<?php echo e(asset('images/campus-3.jpg')); ?>" alt="Dormitory" class="w-full h-48 object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+                <img src="<?php echo e(asset('images/campus-4.jpg')); ?>" alt="Classroom" class="w-full h-48 object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden">
+                <img src="<?php echo e(asset('images/campus-5.jpg')); ?>" alt="School Compound" class="w-full h-48 object-cover">
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="<?php echo e(url('/gallery')); ?>" class="inline-block bg-navy hover:bg-navyDark text-white font-bold px-8 py-4 rounded-lg">View Full Gallery</a>
+        </div>
+    </section>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\Na me\OneDrive\Documents\Project\School site\resources\views/welcome.blade.php ENDPATH**/ ?>
